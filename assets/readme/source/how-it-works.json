@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How volmap-sqlite inspects a frozen SQLite file",
+    "output": ".archify/how-it-works/how-it-works.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/vimkim/volmap-sqlite.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "774fea27cb1631e6bba36143421544b7b3eede17"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "files",
+      "type": "database",
+      "label": "Frozen SQLite files",
+      "sublabel": "main file + -wal/-journal/-shm",
+      "sources": [{ "path": "src/inspection/session.rs", "line": 268, "end_line": 305 }]
+    },
+    {
+      "id": "cli",
+      "type": "backend",
+      "label": "volmap-sqlite CLI",
+      "sublabel": "parses budgets, picks adapter",
+      "sources": [{ "path": "src/main.rs", "line": 134, "end_line": 199 }]
+    },
+    {
+      "id": "session",
+      "type": "backend",
+      "label": "InspectionSession",
+      "sublabel": "scans into the inspection graph",
+      "sources": [
+        { "path": "src/inspection/session.rs", "line": 592, "end_line": 600 },
+        { "path": "src/inspection/session.rs", "line": 1022, "end_line": 1040 },
+        { "path": "src/inspection/session.rs", "line": 1201, "end_line": 1215 }
+      ]
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "Page store",
+      "sublabel": "memory cache, temp SQLite spill",
+      "sources": [{ "path": "src/inspection/storage.rs", "line": 108, "end_line": 120 }]
+    },
+    {
+      "id": "helper",
+      "type": "security",
+      "label": "Semantic helper",
+      "sublabel": "child process, read-only copy",
+      "tag": "--semantic-metadata",
+      "sources": [
+        { "path": "src/inspection/session.rs", "line": 929, "end_line": 929 },
+        { "path": "src/semantic.rs", "line": 222, "end_line": 239 },
+        { "path": "src/semantic.rs", "line": 425, "end_line": 462 }
+      ]
+    },
+    {
+      "id": "web",
+      "type": "backend",
+      "label": "Web adapter",
+      "sublabel": "axum HTTP + JSON API",
+      "sources": [
+        { "path": "src/main.rs", "line": 201, "end_line": 247 },
+        { "path": "src/web.rs", "line": 39, "end_line": 99 }
+      ]
+    },
+    {
+      "id": "terminal",
+      "type": "backend",
+      "label": "Terminal adapter",
+      "sublabel": "crossterm, q exits",
+      "tag": "--terminal",
+      "sources": [{ "path": "src/terminal/runtime.rs", "line": 33, "end_line": 50 }]
+    },
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Browser",
+      "sublabel": "embedded React page atlas",
+      "sources": [
+        { "path": "src/web.rs", "line": 25, "end_line": 26 },
+        { "path": "frontend/src/main.tsx", "line": 1, "end_line": 8 }
+      ]
+    }
+  ],
+  "connections": [
+    { "id": "cli-session", "from": "cli", "to": "session", "label": "begin + budgets", "variant": "emphasis" },
+    { "id": "session-files", "from": "session", "to": "files", "label": "read-only bytes" },
+    { "id": "session-store", "from": "session", "to": "store", "label": "page evidence" },
+    { "id": "session-helper", "from": "session", "to": "helper", "label": "copy + spawn", "variant": "dashed" },
+    { "id": "cli-web", "from": "cli", "to": "web", "label": "default", "variant": "emphasis" },
+    { "id": "cli-terminal", "from": "cli", "to": "terminal", "label": "--terminal" },
+    { "id": "web-session", "from": "web", "to": "session", "label": "query graph" },
+    { "id": "terminal-session", "from": "terminal", "to": "session", "label": "query graph" },
+    { "id": "browser-web", "from": "browser", "to": "web", "label": "HTTP", "variant": "emphasis" }
+  ]
+}

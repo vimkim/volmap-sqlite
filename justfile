@@ -64,6 +64,11 @@ fuzz:
 frontend-deps:
     npm --prefix frontend ci --no-audit --no-fund
 
+# Regenerate the README architecture SVGs with Archify (ARCHIFY overrides the path).
+[group('docs')]
+readme-diagrams:
+    utils/readme-diagrams.sh
+
 # Remove Cargo build output, generated demos, and release artifacts under target/.
 [group('clean')]
 clean:

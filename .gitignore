@@ -3,3 +3,8 @@
 /frontend/*.tsbuildinfo
 
 __pycache__/
+
+# Archify work files
+.archify/
+assets/readme/source/*.finalize*.json
+assets/readme/source/*.delivery.json
