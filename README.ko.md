@@ -33,7 +33,9 @@ volmap-sqlite는 SQLite 테이블과 인덱스가 실제로 어느 페이지에 
 
 [`just`](https://github.com/casey/just), SQLite를 지원하는 Python 3,
 [고정 빌드 툴체인](release/README.md#pinned-build)을 설치합니다. 툴체인은
-Rust, Node.js 25.8.0, npm 11.11.0, C 툴체인입니다. 그다음 실행합니다.
+Rust, Node.js 25.8.0, npm 11.11.0, C 툴체인입니다.
+[mise](https://mise.jdx.dev/)가 있으면 레시피가 `mise.toml`에 고정된 Node.js와
+npm을 직접 설치하고, `PATH`의 다른 `npm`보다 먼저 씁니다. 그다음 실행합니다.
 
 ```sh
 git clone https://github.com/vimkim/volmap-sqlite.git && cd volmap-sqlite
@@ -42,7 +44,8 @@ just serve
 
 `just serve`는 실행 파일을 빌드하고 데모 데이터베이스를 만든 뒤 catalog
 데모를 `0.0.0.0:3000`에서 띄웁니다. 터미널에 찍힌 **Page atlas** URL을 여세요.
-다른 컴퓨터에서 접속하려면 URL의 `127.0.0.1`을 서버 주소로 바꾸면 됩니다.
+바로 다음 줄에 바인드 주소가 나옵니다. 다른 컴퓨터에서 접속하려면 URL의
+`127.0.0.1`을 서버 주소로 바꾸면 됩니다.
 서버는 Ctrl-C로 멈춥니다.
 
 다른 레시피는 `just --choose` 메뉴에서 고를 수 있습니다.

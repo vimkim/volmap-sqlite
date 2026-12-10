@@ -1,0 +1,5 @@
+# Frontend build toolchain, matching release/toolchain.json and the exact
+# engines in frontend/package.json. utils/npm.sh installs and uses these pins.
+[tools]
+node = "25.8.0"
+npm = "11.11.0"

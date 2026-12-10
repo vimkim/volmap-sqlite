@@ -32,12 +32,12 @@ test:
 # Build the frontend and run its Vitest suite.
 [group('check')]
 test-frontend: frontend-deps
-    npm --prefix frontend test
+    utils/npm.sh --prefix frontend test
 
 # Typecheck the frontend TypeScript.
 [group('check')]
 typecheck: frontend-deps
-    npm --prefix frontend run typecheck
+    utils/npm.sh --prefix frontend run typecheck
 
 # Lint Rust code with Clippy; warnings fail.
 [group('check')]
@@ -59,10 +59,10 @@ fmt:
 fuzz:
     python3 fuzz/run.py
 
-# Install the pinned frontend dependencies.
+# Install the pinned frontend dependencies with the mise.toml Node.js and npm.
 [group('setup')]
 frontend-deps:
-    npm --prefix frontend ci --no-audit --no-fund
+    utils/npm.sh --prefix frontend ci --no-audit --no-fund
 
 # Regenerate the README architecture SVGs with Archify (ARCHIFY overrides the path).
 [group('docs')]

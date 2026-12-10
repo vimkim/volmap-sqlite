@@ -5,8 +5,8 @@ port := env_var_or_default("VOLMAP_PORT", "3000")
 
 # Build the local executable and its embedded browser assets.
 build:
-    npm --prefix frontend ci --no-audit --no-fund
-    npm --prefix frontend run build
+    utils/npm.sh --prefix frontend ci --no-audit --no-fund
+    utils/npm.sh --prefix frontend run build
     cargo build --locked --target-dir target
 
 # Serve on all interfaces at port 3000; --listen overrides the address.

@@ -227,6 +227,12 @@ async fn serve(
         "Page atlas: http://{entry_address}/sessions/{}",
         session.status().session_id
     );
+    if address.ip().is_unspecified() {
+        eprintln!(
+            "Listening on {address} (all interfaces); from another machine, replace {} with this host's address.",
+            entry_address.ip()
+        );
+    }
     let scan_session = Arc::clone(&session);
     let worker = tokio::task::spawn_blocking(move || scan_session.scan(|_| ScanControl::Continue));
     let shutdown_session = Arc::clone(&session);

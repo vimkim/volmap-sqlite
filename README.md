@@ -33,7 +33,10 @@ The web adapter serves that graph to the embedded browser UI over HTTP; with
 
 Install [`just`](https://github.com/casey/just), Python 3 with SQLite support,
 and the [pinned build toolchain](release/README.md#pinned-build): Rust,
-Node.js 25.8.0, npm 11.11.0, and a C toolchain. Then run:
+Node.js 25.8.0, npm 11.11.0, and a C toolchain. With
+[mise](https://mise.jdx.dev/) installed, the recipes install and use the
+Node.js and npm pins from `mise.toml` themselves, ahead of any other `npm` on
+`PATH`. Then run:
 
 ```sh
 git clone https://github.com/vimkim/volmap-sqlite.git && cd volmap-sqlite
@@ -42,8 +45,8 @@ just serve
 
 `just serve` builds the executable, generates the demo databases, and serves the
 catalog demo on `0.0.0.0:3000`. Open the **Page atlas** URL printed in the
-terminal. From another machine, replace `127.0.0.1` in that URL with the
-server's address. Stop the server with Ctrl-C.
+terminal. The next line shows the bind address; from another machine, replace
+`127.0.0.1` in that URL with the server's address. Stop the server with Ctrl-C.
 
 Run `just --choose` to pick any other recipe from a menu.
 
