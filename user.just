@@ -1,5 +1,8 @@
 set positional-arguments
 
+host := env_var_or_default("VOLMAP_HOST", "0.0.0.0")
+port := env_var_or_default("VOLMAP_PORT", "3000")
+
 # Build the local executable and its embedded browser assets.
 build:
     npm --prefix frontend ci --no-audit --no-fund
@@ -8,14 +11,7 @@ build:
 
 # Serve on all interfaces at port 3000; --listen overrides the address.
 web database *args: build
-    #!/usr/bin/env bash
-    set -euo pipefail
-    for argument in "$@"; do
-        case "$argument" in
-            --listen|--listen=*) exec ./target/debug/volmap-sqlite "$@" ;;
-        esac
-    done
-    exec ./target/debug/volmap-sqlite --listen 0.0.0.0:3000 "$@"
+    VOLMAP_LISTEN="{{host}}:{{port}}" utils/web.sh "$@"
 
 # Open your frozen database in the terminal; q exits.
 terminal database *args: build
